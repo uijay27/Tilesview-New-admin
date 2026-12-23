@@ -869,6 +869,13 @@ a.det-row__value:hover{text-decoration-color:currentColor}
 .qr-head__text{min-width:0}
 .qr-title{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.005em}
 .qr-sub{margin-top:0;font-size:13px;line-height:20px;color:var(--muted)}
+.qr-types-row{display:flex;align-items:center;margin-bottom:-4px}
+.qr-types{align-self:stretch;display:flex}
+.qr-types .segmented__btn{flex:1;justify-content:center;padding:0 10px}
+@media (min-width:1024px){
+  .qr-types{align-self:center;display:inline-flex}
+  .qr-types .segmented__btn{flex:none;padding:0 16px}
+}
 
 /* action bar: search (icon that expands) + Generate QR, one line */
 .qr-actionbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
@@ -909,8 +916,8 @@ a.det-row__value:hover{text-decoration-color:currentColor}
 .qr-empty .btn{margin-top:12px}
 
 /* QR details sheet */
-.qrv-sheet{max-width:440px}
-@media (min-width:640px){.sheet-modal .qrv-sheet{max-width:440px}.sheet-modal .gen-sheet{max-width:480px}}
+.qrv-sheet{max-width:560px}
+@media (min-width:640px){.sheet-modal .qrv-sheet{max-width:560px}.sheet-modal .gen-sheet{max-width:480px}}
 .qrv-head{display:flex;align-items:flex-start;gap:12px}
 .qrv-head__text{flex:1;min-width:0}
 .qrv-name{font-size:16px;line-height:24px;font-weight:600;overflow-wrap:anywhere}
@@ -930,6 +937,17 @@ a.det-row__value:hover{text-decoration-color:currentColor}
 .qrv-actions .btn{height:44px;width:100%}
 .qrv-actions__main{grid-column:1 / -1}
 .qrv-actions__main .icon{color:var(--on-primary)}
+.qrv-products-sec{width:100%;text-align:left}
+.qrv-products-title{display:block;margin:4px 0 8px;font-size:12px;line-height:18px;font-weight:600;color:var(--muted)}
+.qrv-products{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.qrv-product{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.qrv-product__thumb{width:56px;height:56px;flex:none;border-radius:var(--r-md);border:1px solid rgba(15,23,42,.06);background:#E9E4DC}
+.qrv-product--ivory{background:linear-gradient(135deg,#EDE6DC 0%,#FFF 42%,#CFC4B5 43%,#ECE5DA 60%,#FFF 61%,#D8CDBC 100%)}
+.qrv-product--white{background:linear-gradient(145deg,#E9F0F2 0%,#FFF 28%,#C5D1D5 29%,#F7F8F8 50%,#D5DEE1 51%,#FFF 72%,#BCC9CD 73%)}
+.qrv-product--grey{background:linear-gradient(125deg,#D7DFE2 0%,#EEF1F1 28%,#9AA6A9 29%,#C7D0D2 43%,#F4F6F6 44%,#AAB5B8 72%,#DDE2E3 73%)}
+.qrv-product__text{min-width:0;text-align:left}
+.qrv-product__name{font-size:14px;line-height:20px;font-weight:500;color:var(--text)}
+.qrv-product__meta{font-size:12px;line-height:18px;color:var(--muted);overflow-wrap:anywhere}
 
 /* Generate QR */
 .gen-sheet{max-width:480px}
@@ -1020,12 +1038,20 @@ a.det-row__value:hover{text-decoration-color:currentColor}
             <a href="inquiries.html#preview" data-nav="inq-preview" class="adm-sublink"><span>Preview enquiries</span></a>
           </div>
         </div>
+        <div class="adm-group" data-group="qr-links">
+          <button type="button" class="adm-link adm-group__btn" aria-expanded="false" aria-controls="adm-g-qr-links"><svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h2v2h-2zM21 16v5M16 21h5"/></svg><span class="adm-link__label">QR &amp; Links</span><svg class="icon adm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="adm-g-qr-links" class="adm-group__list" role="group" aria-label="QR &amp; Links" hidden>
+            <p class="adm-group__title" aria-hidden="true">QR &amp; Links</p>
+            <a href="generated_qr.html" data-nav="generated-qr" class="adm-sublink" aria-current="page"><span>Generated QR</span></a>
+            <a href="product_qr.html" data-nav="product-qr" class="adm-sublink"><span>Product QR</span></a>
+          </div>
+        </div>
         <div class="adm-group" data-group="rooms">
           <button type="button" class="adm-link adm-group__btn" aria-expanded="false" aria-controls="adm-g-rooms"><svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/> <circle cx="9" cy="9" r="2"/> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span class="adm-link__label">Rooms</span><svg class="icon adm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
           <div id="adm-g-rooms" class="adm-group__list" role="group" aria-label="Rooms" hidden>
             <p class="adm-group__title" aria-hidden="true">Rooms</p>
-            <a href="room_library.html" data-nav="room-library" class="adm-sublink"><span>Room liberary</span></a>
-            <a href="generated_qr.html" data-nav="generated-qr" class="adm-sublink" aria-current="page"><span>Generated QR</span></a>
+            <a href="room_library.html" data-nav="room-library" class="adm-sublink"><span>Room library</span></a>
+            <a href="upload_room.html" data-nav="upload-room" class="adm-sublink"><span>Upload Rooms</span></a>
           </div>
         </div>
         <div class="adm-group" data-group="activity">
@@ -1053,9 +1079,8 @@ a.det-row__value:hover{text-decoration-color:currentColor}
           <button type="button" class="adm-link adm-group__btn" aria-expanded="false" aria-controls="adm-g-billing"><svg class="icon icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/> <path d="M6 14h2"/></svg><span class="adm-link__label">Billing</span><svg class="icon adm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
           <div id="adm-g-billing" class="adm-group__list" role="group" aria-label="Billing" hidden>
             <p class="adm-group__title" aria-hidden="true">Billing</p>
-            <a href="#add-ons" data-nav="add-ons" class="adm-sublink" data-soon><span>Add-ons &amp; credits</span></a>
-            <a href="#current-plan" data-nav="current-plan" class="adm-sublink" data-soon><span>Current plan</span></a>
-            <a href="#payments" data-nav="payments" class="adm-sublink" data-soon><span>Payment history</span></a>
+            <a href="addons_credits.html" data-nav="add-ons" class="adm-sublink"><span>Add-ons &amp; credits</span></a>
+            <a href="billing_history.html" data-nav="my-plan" class="adm-sublink"><span>My Plan</span></a>
           </div>
         </div>
         <div class="adm-upgrade">
@@ -1089,6 +1114,14 @@ a.det-row__value:hover{text-decoration-color:currentColor}
           </div>
         </div>
 
+        <div class="qr-types-row">
+          <div class="segmented qr-types" role="tablist" aria-label="QR preview type">
+            <button type="button" role="tab" id="qr-type-all" data-qr-type="all" aria-selected="true" tabindex="0" aria-controls="qr-list" class="segmented__btn"><span>All<span class="rl-long"> QR</span></span><span class="count tabnum" data-qr-type-n="all">0</span></button>
+            <button type="button" role="tab" id="qr-type-2d" data-qr-type="2d" aria-selected="false" tabindex="-1" aria-controls="qr-list" class="segmented__btn"><span>2D<span class="rl-long"> preset</span></span><span class="count tabnum" data-qr-type-n="2d">0</span></button>
+            <button type="button" role="tab" id="qr-type-pano" data-qr-type="pano" aria-selected="false" tabindex="-1" aria-controls="qr-list" class="segmented__btn"><span>Panorama</span><span class="count tabnum" data-qr-type-n="pano">0</span></button>
+          </div>
+        </div>
+
         <ul id="qr-list" class="qr-grid" aria-label="Generated QR codes"></ul>
         <div id="qr-empty" class="qr-empty" hidden>
           <p class="bp-empty__title" id="qr-empty-title">No QR codes yet</p>
@@ -1118,6 +1151,14 @@ a.det-row__value:hover{text-decoration-color:currentColor}
             <p id="qrv-help" class="qrv-help"></p>
             <div id="qrv-code" class="qrv-code"></div>
             <p id="qrv-link" class="qrv-link"></p>
+            <section id="qrv-products-sec" class="qrv-products-sec" aria-labelledby="qrv-products-title">
+              <h3 id="qrv-products-title" class="qrv-products-title">Products (3)</h3>
+              <ul class="qrv-products">
+                <li class="qrv-product"><span class="qrv-product__thumb qrv-product--ivory" aria-hidden="true"></span><div class="qrv-product__text"><p class="qrv-product__name">Ivory Travertine</p><p class="qrv-product__meta">Stone · 1200 × 1800 mm</p><p class="qrv-product__meta">Honed Matte · SKU RMZ-TRV-1218</p></div></li>
+                <li class="qrv-product"><span class="qrv-product__thumb qrv-product--white" aria-hidden="true"></span><div class="qrv-product__text"><p class="qrv-product__name">White Carrara</p><p class="qrv-product__meta">Marble · 1200 × 1800 mm</p><p class="qrv-product__meta">Polished Glossy · SKU RMZ-WCR-1218</p></div></li>
+                <li class="qrv-product"><span class="qrv-product__thumb qrv-product--grey" aria-hidden="true"></span><div class="qrv-product__text"><p class="qrv-product__name">Silver Grey Marble</p><p class="qrv-product__meta">Marble · 1200 × 1800 mm</p><p class="qrv-product__meta">Polished Glossy · SKU RMZ-SGM-1218</p></div></li>
+              </ul>
+            </section>
           </div>
         </div>
         <div class="pd-foot qrv-actions">
@@ -1388,7 +1429,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       let added = [];
       try { added = JSON.parse(localStorage.getItem(STORE) || '[]') || []; } catch (e) { added = []; }
       const save = () => { try { localStorage.setItem(STORE, JSON.stringify(added)); } catch (e) { /* kept in memory only */ } };
-      const samples = D.samples.map((s) => ({ id: s.id, name: s.name, at: NOW - s.ago * 864e5 }));
+      const samples = D.samples.map((s, i) => ({ id: s.id, name: s.name, at: NOW - s.ago * 864e5, type: i % 3 === 1 ? 'pano' : '2d' }));
       const all = () => added.concat(samples).sort((a, b) => b.at - a.at);
       const link = (q, ver) => D.base + q.id + '?details=' + (ver === 'with' ? '1' : '0');
       const fmtDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -1424,7 +1465,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       function act(name, q, ver) { if (name === 'download') downloadPng(q, ver); else if (name === 'copy') copyLink(q, ver); else openLink(q, ver); }
 
       /* ---- list: QR preview, name and date only ---- */
-      let query = '', flashId = null;
+      let query = '', flashId = null, qrType = 'all';
+      const qrTypeTabs = Array.from(document.querySelectorAll('[data-qr-type]'));
       function card(q) {
         return '<li><button type="button" class="qr-card' + (q.id === flashId ? ' is-new' : '') + '" data-id="' + q.id + '" aria-haspopup="dialog">' +
           '<span class="qr-card__code">' + qrSvg(link(q, 'with'), '') + '</span>' +
@@ -1432,11 +1474,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span class="qr-card__date tabnum">Generated ' + fmtDate.format(q.at) + '</span></span></button></li>';
       }
       function render() {
-        const list = all().filter((q) => !query || q.name.toLowerCase().includes(query));
+        const list = all().filter((q) => (qrType === 'all' || q.type === qrType) && (!query || q.name.toLowerCase().includes(query)));
         const total = all().length;
         $('qr-list').innerHTML = list.map(card).join('');
         $('qr-list').hidden = list.length === 0;
         $('qr-empty').hidden = list.length > 0;
+        const counts = all().reduce((n, q) => { n.all += 1; n[q.type || '2d'] += 1; return n; }, { all: 0, '2d': 0, pano: 0 });
+        document.querySelectorAll('[data-qr-type-n]').forEach((el) => { el.textContent = counts[el.getAttribute('data-qr-type-n')]; });
+        qrTypeTabs.forEach((t) => { const on = t.dataset.qrType === qrType; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
         if (!list.length) {
           const none = total === 0;
           $('qr-empty-title').textContent = none ? 'No QR codes yet' : 'No QR codes match "' + query + '"';
@@ -1463,6 +1508,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $('qr-search-close').addEventListener('click', () => setSearch(false));
       $('qr-q').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); render(); });
       $('qr-q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); setSearch(false); } });
+      qrTypeTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => { qrType = tab.dataset.qrType; render(); });
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (index + 1) % qrTypeTabs.length;
+          else if (e.key === 'ArrowLeft') next = (index - 1 + qrTypeTabs.length) % qrTypeTabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = qrTypeTabs.length - 1;
+          if (next === null) return;
+          e.preventDefault();
+          qrTypeTabs[next].click();
+          qrTypeTabs[next].focus();
+        });
+      });
       searchBox.addEventListener('focusout', (e) => {
         if (!desktop.matches && !$('qr-q').value.trim() && !searchBox.contains(e.relatedTarget)) { searchBox.hidden = true; searchOpen.hidden = false; searchOpen.setAttribute('aria-expanded', 'false'); document.querySelector('.qr-actionbar').classList.remove('is-searching'); }
       });
@@ -1510,6 +1569,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         tabs.forEach((t) => { const on = t.dataset.ver === ver; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
         $('qrv-panel').setAttribute('aria-labelledby', 'qrv-tab-' + ver);
         $('qrv-help').textContent = D.help[ver];
+        $('qrv-products-sec').hidden = ver !== 'with';
         $('qrv-code').innerHTML = qrSvg(link(viewing, ver), 'QR code, ' + D.versions[ver].toLowerCase());
         $('qrv-link').textContent = link(viewing, ver);
         const code = $('qrv-code');
@@ -1546,7 +1606,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const name = $('gen-name').value.trim().replace(/\s+/g, ' ');
         if (!name) { $('gen-error').hidden = false; $('gen-name').setAttribute('aria-invalid', 'true'); $('gen-name').focus(); return; }
         const id = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-2);
-        added.unshift({ id, name, at: Date.now() }); save();
+        added.unshift({ id, name, at: Date.now(), type: '2d' }); save();
         flashId = id; sheetReturn = $('qr-new');
         if (query) setSearch(false);
         render(); hideSheet($('gen-modal'));

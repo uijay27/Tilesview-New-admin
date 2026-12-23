@@ -1,0 +1,17 @@
+Sidebar changes:
+
+QR & Linkgs:
+-Genrated QR
+-Product QR (Virtual and product 2d and 360)
+
+Rooms:
+-Room Liberary
+-Upload Rooms
+
+
+Other changes:
+-Genrated QR show 2d and panorama tabing - Done
+-In Genrated QR show product detilas in model - Done 
+-Preview settings show live preview of logo position changeing
+-From setting add feilds options
+ 
