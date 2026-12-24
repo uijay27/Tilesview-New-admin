@@ -15,3 +15,14 @@ Other changes:
 -Preview settings show live preview of logo position changeing
 -From setting add feilds options
  
+
+
+
+
+ git status
+
+git add .
+
+git commit -m "Updated project"
+
+git push
