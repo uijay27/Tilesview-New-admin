@@ -14,6 +14,10 @@ Other changes:
 -In Genrated QR show product detilas in model - Done 
 -Preview settings show live preview of logo position changeing
 -From setting add feilds options
+
+-Bluk uplado page
+-Support page
+-plan page of admin
  
 
 
